@@ -1,0 +1,27 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+#read data file
+sd = pd.read_csv("sleep_data.csv")
+
+#clean data
+sd.describe()
+sd.isnull().sum()
+sd.drop_duplicates(inplace=True)
+
+sns.histplot(data=sd, x="Sleep Duration", kde=True)
+
+sd["Age Group"] = pd.cut(
+    sd["Age"],
+    bins=[25, 34, 44, 54, 65],
+    labels=["25-34", "35-44", "45-54", "55-64"]
+)
+
+plt.figure(figsize=(8, 5))
+sns.boxplot(data=sd, x="Age Group", y="Sleep Duration", hue="Age Group", palette="Blues", legend=False)
+plt.title("Sleep Duration by Age Group")
+plt.xlabel("Age Group")
+plt.ylabel("Sleep Duration (hours)")
+plt.show()
